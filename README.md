@@ -1,7 +1,7 @@
 # Desk Brain
 
-A local web app that runs on your laptop on top of the Markdown knowledge base in
-`~/Personal-Desk`. It offers keyword + semantic (meaning) + hybrid search, a read-only page view
+A local web app that runs on your laptop on top of a folder of Markdown notes (by default
+`~/Personal-Desk`). It offers keyword + semantic (meaning) + hybrid search, a read-only page view
 with related notes, "Ask the desk" answers that cite the notes they came from, a knowledge-graph
 view, a doubts board (`### 🔴 Q:` open / `### 🟢 Q:` answered), flashcards built automatically
 from answered doubts and dated findings with SM-2 spaced repetition, and a weekly digest. It works
@@ -91,12 +91,13 @@ flowchart TD
 ```bash
 ./run.sh                      # creates .venv + installs deps on first run, then serves http://127.0.0.1:8765
 ./run.sh --desk tests/fixtures/desk    # against the made-up sample desk
+./run.sh --lan                # optional: also serve on the private LAN address, token required
 ```
+Options: `--desk PATH`, `--port N`, `--no-semantic`, `--lan [ADDR]`.
 The server indexes the desk incrementally on start (and when you press **Re-index**), and embeds
-new/changed sections if the embedding model is in `data/models/` (first full embed of the real desk
-takes ~10 s; afterwards only edited sections). `./run.sh --no-semantic` gives keyword search only.
-Without a downloaded model the app falls back to keyword search; run `deskbrain embed` once to fetch it.
-It listens on 127.0.0.1 only and rejects requests with a foreign `Host` header.
+new/changed sections if the embedding model is in `data/models/` (a first full embed of a ~70-page desk
+takes ~10 s; afterwards only edited sections). Without a downloaded model, or with `--no-semantic`,
+search is keyword-only.
 
 ## Setup by hand
 ```bash
@@ -121,6 +122,9 @@ python3 -m venv .venv
 The desk path defaults to `~/Personal-Desk`; override with `DESK_PATH` or `--desk`.
 
 ## API
+<details>
+<summary>JSON endpoints under <code>/api/</code></summary>
+
 - `GET /api/health` — desk name, index counts, `semantic` (model available) and `default_mode`
 - `GET /api/search?q=…&k=20&all=false&mode=hybrid|keyword|semantic` — section hits with page, section, line,
   highlighted snippet, `match` (keyword / semantic / both), BM25 score and cosine similarity
@@ -136,9 +140,11 @@ The desk path defaults to `~/Personal-Desk`; override with `DESK_PATH` or `--des
   new doubts, doubts answered in the window, dated findings, every still-open doubt with its age; `tracking.since` = when change tracking began
 - `GET /api/index/status` — last re-index time, counts, pages changed on the desk since (stat-only; the UI polls it every 30 s and outlines the Re-index button when stale)
 - `GET /api/related?rel=&k=5` — pages most like this one (mean section embeddings, or TF-IDF without the model, plus a small bonus for direct/shared links); never the page itself or private pages
-- `GET /api/ask?q=&mode=` — Ask the desk top sections for a question, grouped per page (≤4 pages, ≤2 sections each), numbered citations `[1]..[n]` with path, heading, slug and line range, plus an extractive `answer`: up to 3 sentences copied verbatim from the cited sections, each tagged with its citation number; `known: false` ("don't know") when no sentence scores high enough. No LLM, works offline. Markdown link targets into `activity/`/`Personal/` are blanked in the returned text. UI: the **Ask** tab (`#/ask?q=`) shows the answer with clickable `[n]` citations that open the page at that heading, plus a collapsible “Sources” list (opened automatically on “I don't know”). Optional (Day 22): set `DESKBRAIN_LLM_URL=http://127.0.0.1:11434/v1` (any OpenAI-compatible server **on loopback only**; other hosts are refused at start) and optionally `DESKBRAIN_LLM_MODEL`, and confident answers are re-phrased by that model from the cited sections only; every sentence must carry a valid `[n]` or it is dropped, and on any failure the verbatim extractive answer is shown. Response field `llm` = `off`/`skipped`/`ok`/`rejected`/`dont-know`/`error: …`
+- `GET /api/ask?q=&mode=` — Ask the desk top sections for a question, grouped per page (≤4 pages, ≤2 sections each), numbered citations `[1]..[n]` with path, heading, slug and line range, plus an extractive `answer`: up to 3 sentences copied verbatim from the cited sections, each tagged with its citation number; `known: false` ("don't know") when no sentence scores high enough. No LLM, works offline. Markdown link targets into `activity/`/`Personal/` are blanked in the returned text. UI: the **Ask** tab (`#/ask?q=`) shows the answer with clickable `[n]` citations that open the page at that heading, plus a collapsible “Sources” list (opened automatically on “I don't know”). Optional: set `DESKBRAIN_LLM_URL=http://127.0.0.1:11434/v1` (any OpenAI-compatible server **on loopback only**; other hosts are refused at start) and optionally `DESKBRAIN_LLM_MODEL`, and confident answers are re-phrased by that model from the cited sections only; every sentence must carry a valid `[n]` or it is dropped, and on any failure the verbatim extractive answer is shown. Response field `llm` = `off`/`skipped`/`ok`/`rejected`/`dont-know`/`error: …`
 - `GET /api/recent?limit=10` — most recently changed pages (rel, title, mtime), newest first; private areas never listed
 - `POST /api/reindex` — incremental re-index
+
+</details>
 
 ## UI
 | Search (hybrid) | Ask the desk |
@@ -185,6 +191,9 @@ flowchart LR
   R --> DA[data/ git-ignored<br/>index, vectors, flashcards, model]
   R --> DO[docs/media + tools/<br/>screenshots, charts, generators]
 ```
+<details>
+<summary>Module guide</summary>
+
 - `deskbrain/config.py` — paths and exclusion lists
 - `deskbrain/scanner.py` — walks the desk (no symlinks, excluded dirs pruned), guarded `read_page`
 - `deskbrain/parser.py` — title, headings, links, doubts, dated findings; ignores HTML comments and code fences
@@ -203,18 +212,16 @@ flowchart LR
 - `deskbrain/app.py` — FastAPI app; `deskbrain/static/` — plain HTML/JS/CSS frontend (`graph.js` = graph view)
 - `tests/` — pytest suite and the fixture desk; `scripts/` — scripted checks
 
-## Status
-Day 30 of 30 — complete. The original plan was finished early, so Days 15–27 were
-re-planned (see `PLAN.md`) around a phone view, related notes, cited "Ask the desk" answers and the
-optional LAN mode; Days 26–28 hardened and polished it (security headers, rate limits, keyboard
-shortcuts `/ ? h a g d r w`, empty states, dark-safe styling). 416 tests pass; `scripts/check.sh`
-runs tests + render check + server and LAN smoke tests; a fresh clone + `./run.sh` was verified on Day 29.
-Real desk (68 pages): full index < 0.1 s, full embed ~11 s, hybrid p95 2 ms, Ask p95 ~200 ms, `data/` ~90 MB.
+</details>
 
-Known limits: the UI has not been viewed in a real browser in this environment (JS logic is
-Node-tested, CSS checked statically). "Answered this week" and "new page" in the digest need change
-tracking, which starts at the first index build.
-Demo: `.venv/bin/python scripts/demo.py` (fixture desk, scratch data dir) or `--real` starts the
-server under `timeout`, exercises every feature over the API, prints counts/timings only and stops it.
-Possible follow-ups for the owner: view the UI in a real browser/phone, move the stray `Personal/`
-folder out of the repo root. See `PLAN.md` for the roadmap and `PROGRESS.md` for the daily log.
+## Results
+- **416 tests pass**; `scripts/check.sh` runs tests, the page-render check and server + LAN smoke tests.
+- On a real 68-page desk: full index < 0.1 s, full embed ~11 s, hybrid search p95 2 ms,
+  Ask p95 ~200 ms, `data/` ~90 MB.
+- Keyboard shortcuts `/ ? h a g d r w`; security headers and rate limits on every route.
+
+## Known limitations
+- The UI's JS logic is Node-tested and its CSS checked statically, but it has had little testing
+  in real desktop/phone browsers.
+- "Answered this week" and "new page" in the digest rely on change tracking, which starts at the
+  first index build.
