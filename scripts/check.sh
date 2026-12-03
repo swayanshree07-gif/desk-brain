@@ -4,6 +4,7 @@
 # Every server is started under `timeout` by the smoke scripts and stopped afterwards.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+unset PYTHONPATH  # a sourced ROS/conda env leaks foreign packages and pytest plugins into .venv
 DESK=tests/fixtures/desk
 [ "${1:-}" = "--real" ] && DESK="${DESK_PATH:-$HOME/Personal-Desk}"
 [ -x .venv/bin/python ] || { echo "no .venv yet: run ./run.sh once (or see README 'Setup by hand')"; exit 1; }

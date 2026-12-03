@@ -1,0 +1,20 @@
+Desk Brain demo (fixture desk)
+ok   reindex        4 ms
+ok   health         {"pages": 6, "chunks": 23, "links": 23, "doubts": 5, "findings": 6, "open_doubts": 2, "bad_links": 7}
+ok   search/keyword 7 hits, 3 ms
+ok   search/semantic 3 hits, 273 ms
+ok   search/hybrid  7 hits, 2 ms
+ok   graph          10 nodes, 16 edges
+ok   doubts/open    2 items
+ok   doubts/answered 3 items
+ok   cards          8 cards
+ok   review         0 due
+ok   digest         start, end, today, week, pages, doubts, findings, counts, ar
+ok   recent         5 pages
+ok   page           02-cooking/bread.md
+ok   related        5 suggestions, 1 ms
+ok   ask            7 citations, 28 ms
+ok   private-404    Personal/ blocked
+ok   no-private     0 private paths in graph/ask
+ok   web-ui         /
+DEMO OK

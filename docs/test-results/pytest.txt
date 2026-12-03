@@ -1,0 +1,13 @@
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 69%]
+........................................................................ [ 86%]
+........................................................                 [100%]
+============================= slowest 5 durations ==============================
+0.78s call     tests/test_lan.py::test_lan_flag_refuses_public_and_starts_nothing
+0.64s setup    tests/test_answer.py::test_answers_found_and_verbatim[semantic]
+0.53s setup    tests/test_robust.py::test_unknown_api_and_page_404
+0.51s setup    tests/test_robust.py::test_bad_page_requests_are_4xx[a\x00b.md]
+0.51s setup    tests/test_robust.py::test_bad_page_requests_are_4xx[/etc/passwd]
+416 passed in 30.79s

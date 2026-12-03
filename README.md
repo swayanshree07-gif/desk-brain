@@ -253,6 +253,7 @@ flowchart LR
    scripts/check.sh            # tests + page-render check + server and LAN smoke tests on the sample desk (~30 s)
    .venv/bin/pytest -q         # tests only (embedding tests skip until the model is downloaded)
    ```
+   All 416 tests and every check pass — see [full test results](docs/TEST_RESULTS.md).
    `scripts/check.sh` ends with `ALL CHECKS PASSED`. If it says "no .venv yet", run `./run.sh` once first.
 
 6. **Run the demo**

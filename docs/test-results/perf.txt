@@ -1,0 +1,11 @@
+pages=6 chunks=23  semantic=on
+full index      0.012 s
+full embed      0.605 s
+no-op re-index  0.001 s (0 changed)
+query keyword   median 0.0 ms  p95 0.0 ms
+query semantic  median 1.7 ms  p95 2.1 ms
+query hybrid    median 1.7 ms  p95 2.0 ms
+ask             median 1.8 ms  p95 5.8 ms
+related         median 0.1 ms  p95 0.3 ms
+index files     0.12 MB   data/ total 0.2 MB (limit 1536 MB)
+OK

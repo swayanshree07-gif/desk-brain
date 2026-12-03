@@ -5,6 +5,7 @@
 #        open http://127.0.0.1:PORT/pair on the laptop for the phone link.
 set -euo pipefail
 cd "$(dirname "$0")"
+unset PYTHONPATH  # keep .venv isolated from a sourced ROS/conda env
 if [ ! -x .venv/bin/python ]; then
   echo "Creating .venv…"
   python3 -m venv .venv

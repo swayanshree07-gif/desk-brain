@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_readme_has_core_sections():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    for heading in ("## Install", "## Run", "## Privacy rules", "## Architecture", "## Checks", "## Status"):
+    for heading in ("## System requirements", "## How to run", "### How it works", "### Privacy rules",
+                    "### Results", "### Known limitations"):
         assert heading in text, heading
     assert "scripts/check.sh" in text and "127.0.0.1:8765" in text
 

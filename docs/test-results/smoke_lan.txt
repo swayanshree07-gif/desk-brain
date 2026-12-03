@@ -1,0 +1,12 @@
+info LAN address 10.199.107.126
+ok   token file 0600
+ok   loopback-health (200)
+ok   pair-loopback (200)
+ok   pair page has link
+ok   lan-no-token (401)
+ok   lan-bearer (200)
+ok   lan-wrong (401)
+ok   lan-query-303 (303)
+ok   lan-pair-hidden (404)
+ok   lan-bad-host (400)
+ok   no wildcard socket
