@@ -1,0 +1,27 @@
+name: tests
+on:
+  push:
+    branches: [main, 'ci/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Python packages
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q fastapi uvicorn markdown-it-py fastembed numpy pytest httpx
+      - name: Test
+        run: |
+          .venv/bin/python -m pytest -q
