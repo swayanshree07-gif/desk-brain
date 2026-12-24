@@ -2,7 +2,7 @@
 
 Each doubt gets
   id      sha1(rel, question)[:12]: stays the same when lines move or the answer is
-          added (🔴 -> 🟢), so flashcards (Day 19) can key on it.
+          added (🔴 -> 🟢), so flashcards can key on it.
   anchor  the heading id the page view gives the doubt's ``### 🔴 Q:`` heading (same
           GitHub slug + duplicate-suffix rule as render.py), for "open in page" links.
 Filters: status (open / answered / all), area (top-level folder, "(root)" for desk-root

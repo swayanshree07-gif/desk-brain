@@ -1,4 +1,4 @@
-"""Related notes: for one page, the other pages most like it (Day 17).
+"""Related notes: for one page, the other pages most like it.
 
 Score per candidate page
   semantic (model available): cosine of the two pages' mean section embeddings

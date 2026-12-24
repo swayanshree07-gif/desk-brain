@@ -1,4 +1,4 @@
-"""Day 17: /api/related — semantic (or keyword fallback) neighbours per page, privacy-filtered."""
+"""/api/related — semantic (or keyword fallback) neighbours per page, privacy-filtered."""
 
 import pytest
 from fastapi.testclient import TestClient

@@ -1,4 +1,4 @@
-"""Day 19: /api/ask retrieval — right pages, citations point at real chunks, privacy."""
+"""/api/ask retrieval — right pages, citations point at real chunks, privacy."""
 
 import pytest
 from fastapi.testclient import TestClient

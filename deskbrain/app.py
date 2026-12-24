@@ -227,9 +227,9 @@ def create_app(root: Path | str | None = None, db_path: Path | str | None = None
     @app.get("/api/ask")
     def ask(request: Request, q: str = Query("", max_length=500),
             mode: str = Query("", pattern="^(|hybrid|keyword|semantic)$")):
-        """Ask the desk (retrieval + citations, Day 19; extractive answer, Day 20)."""
+        """Ask the desk (retrieval + citations; extractive answer)."""
         who = request.client.host if request.client else "?"
-        if q.strip() and not ask_limit.hit(who):   # Day 26: protects CPU / local LLM
+        if q.strip() and not ask_limit.hit(who):   # protects CPU / local LLM
             raise HTTPException(429, "too many questions; wait a little",
                                 headers={"Retry-After": str(ask_limit.retry_after(who))})
         t0 = time.perf_counter()
@@ -243,7 +243,7 @@ def create_app(root: Path | str | None = None, db_path: Path | str | None = None
         for c in out["citations"]:
             c["text"] = redact_private_targets(c["text"])
             c["slug"] = slugify(c["heading"]).strip("-") if c["heading"] else ""
-        phrase(llm_cfg, out)   # Day 22: optional loopback LLM, sees redacted text only
+        phrase(llm_cfg, out)   # optional loopback LLM, sees redacted text only
         out["ms"] = round((time.perf_counter() - t0) * 1000, 2)
         return out
 
@@ -290,7 +290,7 @@ def create_app(root: Path | str | None = None, db_path: Path | str | None = None
 
     @app.get("/api/review/retired")
     def review_retired():
-        """Cards that had review state but are gone from the desk (Day 22)."""
+        """Cards that had review state but are gone from the desk."""
         with state.lock:
             cards_now = list_cards(state.index)["cards"]
         state.reviews.reconcile(cards_now, today())
@@ -338,7 +338,7 @@ def create_app(root: Path | str | None = None, db_path: Path | str | None = None
 
     @app.get("/pair")
     def pair(request: Request):
-        """Day 25: loopback-only pairing page with the LAN URL + token (404 otherwise)."""
+        """Loopback-only pairing page with the LAN URL + token (404 otherwise)."""
         server = request.scope.get("server") or (None, None)
         if not lan or not _loopback_socket(server[0]):
             raise HTTPException(404)

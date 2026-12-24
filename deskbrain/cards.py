@@ -1,4 +1,4 @@
-"""Flashcards built from the desk (Day 19). Read-only: cards are derived from the index.
+"""Flashcards built from the desk. Read-only: cards are derived from the index.
 
 Card kinds
   qa      an answered doubt (### 🟢 Q: with a non-empty **A:**): front = question, back = answer.
@@ -12,10 +12,10 @@ to-do/todo or next (e.g. "📅 Daily log", "🎯 Now", "📓 Notes"). On the des
 progress notes ("Started …", "Looked up …"), not something to remember. Open doubts and doubts without
 an answer give no card.
 
-Ids (stable, so the spaced-repetition state of Day 20 can key on them)
+Ids (stable, so the spaced-repetition state can key on them)
   qa      "q-" + doubts.doubt_id(rel, question): survives line moves and answer edits.
   others  "f-" + sha1(rel, date, normalised text)[:12]: survives line moves; a text edit
-          gives a new id (Day 22 matches old/new cards by rel + date + similarity).
+          gives a new id (the review store matches old/new cards by rel + date + similarity).
   Duplicate ids on one page get "-1", "-2" … in line order.
 Each card also has ``hash`` = sha1(front, back)[:12] so later days can spot content edits.
 """

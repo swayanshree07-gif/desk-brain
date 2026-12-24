@@ -1,4 +1,4 @@
-"""LAN mode (Day 23, part 1): address checks and the access token.
+"""LAN mode (part 1): address checks and the access token.
 
 LAN mode is off by default. When asked for, it may only bind to a *private* LAN
 address of this machine: RFC 1918 (10/8, 172.16/12, 192.168/16), IPv4 link-local

@@ -1,4 +1,4 @@
-"""Day 30: the demo script is valid Python, documented, and never prints note text."""
+"""The demo script is valid Python, documented, and never prints note text."""
 import ast
 from pathlib import Path
 

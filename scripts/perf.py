@@ -86,7 +86,7 @@ def run(root: Path, semantic: bool | None = None) -> dict:
             lat[m] = {"median_ms": round(statistics.median(ms), 1),
                       "p95_ms": round(ms[min(len(ms) - 1, int(0.95 * len(ms)))], 1)}
         out["query"] = lat
-        # Day 26: Ask (retrieve + extractive answer, no LLM) and related-notes latency
+        # Ask (retrieve + extractive answer, no LLM) and related-notes latency
         ms = []
         for q in QUERIES:
             hs._qcache.clear()

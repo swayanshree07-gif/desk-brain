@@ -8,7 +8,7 @@ Modes
 
 A MiniLM model gives *some* similarity to everything, even to nonsense queries (cosine
 around 0.3–0.4 on the real desk for "zzqqxx"). Hard cut-offs, picked by probing the
-fixture and real desk (Day 5):
+fixture and real desk:
   * semantic hits below ``SEM_MIN`` (0.20) are never shown;
   * in hybrid mode a semantic-only hit needs ``SEM_HYBRID`` (0.30);
   * if BM25 finds nothing at all, semantic hits need ``SEM_ALONE`` (0.45), so a typo

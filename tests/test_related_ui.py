@@ -1,4 +1,4 @@
-"""Day 18: related notes shown in the page view (sidebar on desktop, below the page on phones)."""
+"""Related notes shown in the page view (sidebar on desktop, below the page on phones)."""
 
 import json
 import re

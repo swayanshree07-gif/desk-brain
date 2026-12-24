@@ -1,4 +1,4 @@
-"""Day 26: hardening — security headers on every response and small rate limits.
+"""Hardening — security headers on every response and small rate limits.
 
 - ``SecurityHeadersMiddleware`` adds nosniff, frame-deny, no-referrer, a strict
   same-origin CSP and (for /api/ and /pair) ``Cache-Control: no-store`` to every

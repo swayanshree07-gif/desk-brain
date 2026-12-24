@@ -1,4 +1,4 @@
-"""Day 21: Ask the desk UI (#/ask): answer with clickable [n] citations, sources, privacy."""
+"""Ask the desk UI (#/ask): answer with clickable [n] citations, sources, privacy."""
 
 import json
 import re

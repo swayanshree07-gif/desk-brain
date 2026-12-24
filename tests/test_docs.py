@@ -1,4 +1,4 @@
-"""Day 29: docs and the one-command check script stay in place."""
+"""Docs and the one-command check script stay in place."""
 import subprocess
 from pathlib import Path
 

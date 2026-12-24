@@ -1,4 +1,4 @@
-"""Day 9 safety layer: path guards, symlink handling, exclusion double-checks, privacy.
+"""Safety layer: path guards, symlink handling, exclusion double-checks, privacy.
 
 All tests work on tmp copies of the fixture desk (the fixture itself is never touched).
 """

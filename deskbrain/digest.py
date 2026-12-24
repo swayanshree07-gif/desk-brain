@@ -1,4 +1,4 @@
-"""Weekly digest (Day 23): what changed on the desk in a 7-day window, what is still open.
+"""Weekly digest: what changed on the desk in a 7-day window, what is still open.
 
 Window: whole local days ``start``..``end`` (inclusive). Default = the 7 days ending
 today; ``week="2026-W45"`` = that ISO week (Monday..Sunday); ``week="2026-11-03"`` =

@@ -1,4 +1,4 @@
-"""Day 26: hardening — security headers, ask rate limit, failed-token lockout, privacy canary sweep."""
+"""Hardening — security headers, ask rate limit, failed-token lockout, privacy canary sweep."""
 import json
 import shutil
 
@@ -135,7 +135,7 @@ def test_plain_visits_dont_count_as_failures(app):
 
 
 def test_canary_sweep_new_routes(canary_desk, tmp_path):
-    """Private canary must never come out of the Day 15–25 routes, local or over LAN."""
+    """Private canary must never come out of the routes, local or over LAN."""
     app = create_app(canary_desk, tmp_path / "ix2.sqlite", semantic=False, llm=None,
                      lan={"addr": LAN, "token": TOKEN})
     paths = ["/api/recent?limit=50", "/api/related?rel=01-garden/tomatoes.md&k=20",

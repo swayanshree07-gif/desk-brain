@@ -1,4 +1,4 @@
-"""SM-2 scheduling math, review store, due queue, /api/review and the CLI (Day 20)."""
+"""SM-2 scheduling math, review store, due queue, /api/review and the CLI."""
 
 from datetime import date, timedelta
 
@@ -100,7 +100,7 @@ def test_due_queue(tmp_path):
     assert {c["id"] for c in q["due"]} == {"c0", "c1", "c2"}
     assert [c["id"] for c in q["new"]] == ["c3", "c4", "c5"]
     assert q["due"][0]["review"]["reps"] in (0, 1)
-    # a card with state but no longer on the desk is retired (Day 22), not shown
+    # a card with state but no longer on the desk is retired, not shown
     q = due_queue(cards[1:], rs, today=D0 + timedelta(1), new_per_day=0)
     assert {c["id"] for c in q["due"]} == {"c1", "c2"} and q["counts"]["total"] == 5
     assert q["counts"]["retired"] == 1 and q["changes"]["retired"] == 1

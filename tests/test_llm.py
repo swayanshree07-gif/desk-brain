@@ -1,4 +1,4 @@
-"""Day 22: optional loopback-only LLM phrasing for Ask, validated citations, extractive fallback."""
+"""Optional loopback-only LLM phrasing for Ask, validated citations, extractive fallback."""
 
 import json
 import re

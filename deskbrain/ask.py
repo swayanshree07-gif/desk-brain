@@ -1,4 +1,4 @@
-"""Ask the desk, part 1 (Day 19): question -> cited sections.
+"""Ask the desk, part 1: question -> cited sections.
 
 ``retrieve`` runs the hybrid searcher (keyword fallback without the model) with
 the per-page cap lifted, keeps at most ``PER_PAGE`` sections per page and
@@ -6,7 +6,7 @@ the per-page cap lifted, keeps at most ``PER_PAGE`` sections per page and
 Citations are numbered ``1..n`` in that grouped order, so ``[1]`` is always the
 best section of the best page. Each citation carries what is needed to open it:
 page path, heading breadcrumb, heading slug and start/end line, plus chunk id.
-Private pages never get through (``is_allowed``). Day 20 adds the extractive
+Private pages never get through (``is_allowed``). adds the extractive
 answer on top of these citations.
 """
 
@@ -50,7 +50,7 @@ def retrieve(searcher: HybridSearcher, question: str, mode: str = "",
 
 
 # ---------------------------------------------------------------------------
-# Day 20: extractive answer.
+# Extractive answer.
 #
 # Each cited section is split into sentences (per line, then on . ! ? followed by
 # a space). Headings, HTML comments, code fences/blocks and table rules are skipped;
@@ -63,7 +63,7 @@ def retrieve(searcher: HybridSearcher, question: str, mode: str = "",
 # The best ``ANSWER_MAX`` sentences scoring >= ``REL_KEEP`` x best are returned in
 # citation order, each tagged with its citation number. If the best score is under
 # ``MIN_KW`` / ``MIN_HYBRID`` the answer is "don't know" (citations still listed).
-# Thresholds picked by probing the fixture and the real desk (Day 20).
+# Thresholds picked by probing the fixture and the real desk.
 # ---------------------------------------------------------------------------
 
 import re

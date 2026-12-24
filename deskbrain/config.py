@@ -8,7 +8,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("DESKBRAIN_DATA", PROJECT_ROOT / "data"))
 
-# Top-level folders that must never be indexed or shown (privacy rules in CLAUDE.md).
+# Top-level folders that must never be indexed or shown (privacy rules).
 EXCLUDED_TOP_DIRS = frozenset({"activity", "Personal", "tools", "_templates"})
 # Folder names skipped at any depth (page templates).
 EXCLUDED_ANY_DIRS = frozenset({"_template", "_templates", "node_modules", "__pycache__"})

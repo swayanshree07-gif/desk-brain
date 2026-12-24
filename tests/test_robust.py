@@ -1,4 +1,4 @@
-"""Day 27 robustness: odd Markdown, huge files, non-UTF-8, unreadable files, error pages.
+"""Robustness: odd Markdown, huge files, non-UTF-8, unreadable files, error pages.
 
 Every test works on a tmp copy of the fixture desk (the fixture is never touched).
 """

@@ -1,4 +1,4 @@
-"""Spaced repetition for flashcards (Day 20): SM-2 scheduling + review state in SQLite.
+"""Spaced repetition for flashcards: SM-2 scheduling + review state in SQLite.
 
 The cards themselves are derived from the desk on every request (cards.py); this module
 stores only *review state*, keyed by card id, in ``data/flashcards.sqlite`` (next to the
@@ -14,7 +14,7 @@ SM-2 (Wozniak 1990), grades 0–5:
 Queue = due reviews (most overdue first) + up to ``new_per_day`` never-seen cards
 (in desk order), minus the new cards already started today.
 
-Card lifecycle (Day 22, ``ReviewStore.reconcile``), run before every queue/grade:
+Card lifecycle (``ReviewStore.reconcile``), run before every queue/grade:
   * For every card with review state we keep a snapshot (rel, date, kind, front, back, hash)
     in ``info``. If the card's hash changed (answer or text edited, same id), the old text
     goes to ``history`` (event "edited") and the snapshot is updated; the schedule is kept.
@@ -188,7 +188,7 @@ class ReviewStore:
             self.db.commit()
         return new
 
-    # ---- lifecycle (Day 22) ----
+    # ---- lifecycle ----
 
     def _info(self) -> dict[str, sqlite3.Row]:
         return {r["card_id"]: r for r in self.db.execute("SELECT * FROM info")}
@@ -247,7 +247,7 @@ class ReviewStore:
             pairs = []
             for oid in orphans:
                 o = info.get(oid)
-                if o is None:      # state from before Day 22: nothing to match on
+                if o is None:      # state from older versions: nothing to match on
                     continue
                 for c in fresh:
                     if c["hash"] == o["hash"]:

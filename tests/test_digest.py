@@ -1,4 +1,4 @@
-"""Day 23–24: weekly digest data (change events + digest) and /api/digest, with fake timestamps."""
+"""Weekly digest data (change events + digest) and /api/digest, with fake timestamps."""
 
 import os
 import shutil
