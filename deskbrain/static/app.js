@@ -124,7 +124,7 @@ async function showPage(rel, anchor) {
   }
 }
 
-// Day 21: Ask the desk. answerHtml/sourcesHtml are pure (tested under Node).
+// Ask the desk. answerHtml/sourcesHtml are pure (tested under Node).
 function citeLink(c) {
   return `<a class="cite" href="${pageHref(c.rel, c.slug)}" title="${esc(c.rel + (c.heading ? " › " + c.heading : ""))}">[${c.n}]</a>`;
 }
@@ -167,7 +167,7 @@ async function showAsk(q, mode) {
   $("#ask-out").innerHTML = answerHtml(r) + sourcesHtml(r, !r.known) + `<p class="muted">${esc(r.mode)} · ${r.ms} ms</p>`;
 }
 
-// Day 18: related notes — sidebar on desktop, section below the page on phones (CSS decides).
+// Related notes — sidebar on desktop, section below the page on phones (CSS decides).
 function relatedHtml(r) {
   if (!r || !r.related || !r.related.length) return "";
   return `<strong>Related notes</strong> <span class="muted">(${esc(r.method)})</span><ul>${r.related.map((it) =>

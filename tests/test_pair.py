@@ -1,4 +1,4 @@
-"""Day 25: loopback-only pairing page."""
+"""Loopback-only pairing page."""
 import pytest
 from fastapi.testclient import TestClient
 

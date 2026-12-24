@@ -1,4 +1,4 @@
-"""Day 28 polish: first-run empty states, help overlay fits a phone, dark-safe styles."""
+"""Polish: first-run empty states, help overlay fits a phone, dark-safe styles."""
 import re
 
 from fastapi.testclient import TestClient

@@ -1,4 +1,4 @@
-"""Day 16: phone view part 2 — page, doubts, review, digest and graph usable at 375px."""
+"""Phone view part 2 — page, doubts, review, digest and graph usable at 375px."""
 
 import json
 import re

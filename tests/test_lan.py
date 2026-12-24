@@ -1,4 +1,4 @@
-"""Day 23: LAN mode part 1 — address checks, token file, default stays loopback."""
+"""LAN mode part 1 — address checks, token file, default stays loopback."""
 import os
 import stat
 import subprocess

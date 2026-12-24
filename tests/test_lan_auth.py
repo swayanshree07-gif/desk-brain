@@ -1,4 +1,4 @@
-"""Day 24: LAN mode part 2 — token auth middleware, host allow-list, loopback stays token-free."""
+"""LAN mode part 2 — token auth middleware, host allow-list, loopback stays token-free."""
 import pytest
 from fastapi.testclient import TestClient
 

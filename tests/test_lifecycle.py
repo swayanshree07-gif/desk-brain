@@ -1,4 +1,4 @@
-"""Day 22: card lifecycle — edits keep history, changed ids carry state over, gone cards retire."""
+"""Card lifecycle — edits keep history, changed ids carry state over, gone cards retire."""
 
 import shutil
 from datetime import date, timedelta

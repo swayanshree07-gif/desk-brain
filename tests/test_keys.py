@@ -1,4 +1,4 @@
-"""Day 27 polish: keyboard shortcuts (static/keys.js under Node) and their wiring/serving."""
+"""Polish: keyboard shortcuts (static/keys.js under Node) and their wiring/serving."""
 import json
 import shutil
 import subprocess

@@ -1,4 +1,4 @@
-"""Day 20: extractive answer — sentences verbatim in their cited chunk, "don't know" on weak scores."""
+"""Extractive answer — sentences verbatim in their cited chunk, "don't know" on weak scores."""
 
 import pytest
 from fastapi.testclient import TestClient

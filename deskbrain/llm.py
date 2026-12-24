@@ -1,4 +1,4 @@
-"""Optional local LLM phrasing for Ask the desk (Day 22). Off by default.
+"""Optional local LLM phrasing for Ask the desk. Off by default.
 
 Enabled only when ``DESKBRAIN_LLM_URL`` points at an OpenAI-compatible server
 (``.../v1``) on loopback (127.0.0.0/8, ::1 or ``localhost``); any other host is

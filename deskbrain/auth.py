@@ -1,4 +1,4 @@
-"""Day 24: LAN mode part 2 — token auth on every route.
+"""LAN mode part 2 — token auth on every route.
 
 Pure ASGI middleware, only installed when LAN mode is on. Rules:
 - Requests arriving on a loopback *server socket* (the local address the
@@ -41,7 +41,7 @@ class TokenAuthMiddleware:
         if not token or len(token) < 20:
             raise ValueError("LAN token too short")
         self.app = app
-        self.fails = fail_limiter   # Day 26: RateLimiter of failed attempts per client IP
+        self.fails = fail_limiter   # RateLimiter of failed attempts per client IP
         self.token = token
         self.cookie = cookie_value(token)
 

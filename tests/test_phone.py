@@ -1,4 +1,4 @@
-"""Day 15: /api/recent and the phone-friendly home view (search, recent notes, open doubts)."""
+"""/api/recent and the phone-friendly home view (search, recent notes, open doubts)."""
 
 import os
 import re

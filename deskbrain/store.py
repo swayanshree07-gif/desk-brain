@@ -2,7 +2,7 @@
 
 Tables: pages, headings, chunks, links (raw + resolved), doubts, findings, meta, events.
 
-``events`` is the change history for the weekly digest (Day 23): page_added,
+``events`` is the change history for the weekly digest: page_added,
 page_removed, doubt_new (detail = status), doubt_answered, doubt_reopened and
 doubt_removed, keyed by page path + doubt id only (no desk text is stored, so
 nothing lingers if a page is later moved into a private folder). Events are
