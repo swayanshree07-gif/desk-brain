@@ -1,5 +1,7 @@
 # Desk Brain
 
+[![tests](https://github.com/swayanshree07-gif/desk-brain/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/swayanshree07-gif/desk-brain/actions/workflows/tests.yml)
+
 Desk Brain is a local web app that turns a folder of Markdown notes (by default `~/Personal-Desk`)
 into a searchable, linked study tool. It runs entirely on your own machine, serves on
 `127.0.0.1:8765` only, and **never writes to your notes**.
